@@ -3,8 +3,8 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import mysql from 'mysql2/promise'
-import { addDays, today } from '../src/services/dates.js'
-import { priceFor } from '../src/services/prices.js'
+import { addDays, today } from '../src/shared/dates.js'
+import { priceFor } from '../src/booking/prices.rules.js'
 
 const folder = path.resolve(import.meta.dirname, '../../database')
 const name = process.env.DB_NAME

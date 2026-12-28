@@ -1,7 +1,7 @@
 // FR-05: the saved games of the player, and one function to save or remove a game.
 // Example: const { isSaved, toggle, canSave } = useWishlist()
 import { useLocation, useNavigate } from '@tanstack/react-router'
-import { useToast } from '../components/Toast'
+import { useToast } from '../components/shared/Toast'
 import type { Game } from '../types'
 import { api, errorText } from './api'
 import { useData } from './useData'

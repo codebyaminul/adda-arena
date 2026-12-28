@@ -8,118 +8,103 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AccountRouteImport } from './routes/account'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AskRouteImport } from './routes/ask'
-import { Route as BookRouteImport } from './routes/book'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as ManagerRouteImport } from './routes/manager'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as WishlistRouteImport } from './routes/wishlist'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminCouponsRouteImport } from './routes/admin.coupons'
-import { Route as AdminGamesRouteImport } from './routes/admin.games'
-import { Route as AdminPricesRouteImport } from './routes/admin.prices'
-import { Route as AdminUsersRouteImport } from './routes/admin.users'
-import { Route as BookingsIndexRouteImport } from './routes/bookings.index'
-import { Route as BookingsBookingIdRouteImport } from './routes/bookings.$bookingId'
-import { Route as CheckoutBookingIdRouteImport } from './routes/checkout.$bookingId'
-import { Route as GamesIndexRouteImport } from './routes/games.index'
-import { Route as GamesGameIdRouteImport } from './routes/games.$gameId'
-import { Route as ManagerIndexRouteImport } from './routes/manager.index'
-import { Route as ManagerSquadsRouteImport } from './routes/manager.squads'
-import { Route as ManagerTournamentsRouteImport } from './routes/manager.tournaments'
-import { Route as PayPaymentRefRouteImport } from './routes/pay.$paymentRef'
-import { Route as SquadsIndexRouteImport } from './routes/squads.index'
-import { Route as SquadsSquadIdRouteImport } from './routes/squads.$squadId'
-import { Route as TournamentsIndexRouteImport } from './routes/tournaments.index'
-import { Route as TournamentsTournamentIdRouteImport } from './routes/tournaments.$tournamentId'
+import { Route as rootRouteImport } from './pages/__root'
+import { Route as AdminRouteRouteImport } from './pages/admin/route'
+import { Route as ManagerRouteRouteImport } from './pages/manager/route'
+import { Route as accountAccountRouteImport } from './pages/(account)/account'
+import { Route as accountLoginRouteImport } from './pages/(account)/login'
+import { Route as accountRegisterRouteImport } from './pages/(account)/register'
+import { Route as accountWishlistRouteImport } from './pages/(account)/wishlist'
+import { Route as bookingBookRouteImport } from './pages/(booking)/book'
+import { Route as homeIndexRouteImport } from './pages/(home)/index'
+import { Route as AdminIndexRouteImport } from './pages/admin/index'
+import { Route as AdminCouponsRouteImport } from './pages/admin/coupons'
+import { Route as AdminGamesRouteImport } from './pages/admin/games'
+import { Route as AdminPricesRouteImport } from './pages/admin/prices'
+import { Route as AdminUsersRouteImport } from './pages/admin/users'
+import { Route as AskIndexRouteImport } from './pages/ask/index'
+import { Route as GamesIndexRouteImport } from './pages/games/index'
+import { Route as GamesGameIdRouteImport } from './pages/games/$gameId'
+import { Route as ManagerIndexRouteImport } from './pages/manager/index'
+import { Route as ManagerSquadsRouteImport } from './pages/manager/squads'
+import { Route as ManagerTournamentsRouteImport } from './pages/manager/tournaments'
+import { Route as SquadsIndexRouteImport } from './pages/squads/index'
+import { Route as SquadsSquadIdRouteImport } from './pages/squads/$squadId'
+import { Route as TournamentsIndexRouteImport } from './pages/tournaments/index'
+import { Route as TournamentsTournamentIdRouteImport } from './pages/tournaments/$tournamentId'
+import { Route as bookingBookingsIndexRouteImport } from './pages/(booking)/bookings.index'
+import { Route as bookingBookingsBookingIdRouteImport } from './pages/(booking)/bookings.$bookingId'
+import { Route as bookingCheckoutBookingIdRouteImport } from './pages/(booking)/checkout.$bookingId'
+import { Route as bookingPayPaymentRefRouteImport } from './pages/(booking)/pay.$paymentRef'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
+const AdminRouteRoute = AdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AskRoute = AskRouteImport.update({
-  id: '/ask',
-  path: '/ask',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookRoute = BookRouteImport.update({
-  id: '/book',
-  path: '/book',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ManagerRoute = ManagerRouteImport.update({
+const ManagerRouteRoute = ManagerRouteRouteImport.update({
   id: '/manager',
   path: '/manager',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
+const accountAccountRoute = accountAccountRouteImport.update({
+  id: '/(account)/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const accountLoginRoute = accountLoginRouteImport.update({
+  id: '/(account)/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const accountRegisterRoute = accountRegisterRouteImport.update({
+  id: '/(account)/register',
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WishlistRoute = WishlistRouteImport.update({
-  id: '/wishlist',
+const accountWishlistRoute = accountWishlistRouteImport.update({
+  id: '/(account)/wishlist',
   path: '/wishlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const bookingBookRoute = bookingBookRouteImport.update({
+  id: '/(booking)/book',
+  path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const homeIndexRoute = homeIndexRouteImport.update({
+  id: '/(home)/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminCouponsRoute = AdminCouponsRouteImport.update({
   id: '/coupons',
   path: '/coupons',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminGamesRoute = AdminGamesRouteImport.update({
   id: '/games',
   path: '/games',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminPricesRoute = AdminPricesRouteImport.update({
   id: '/prices',
   path: '/prices',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
   id: '/users',
   path: '/users',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AdminRouteRoute,
 } as any)
-const BookingsIndexRoute = BookingsIndexRouteImport.update({
-  id: '/bookings/',
-  path: '/bookings/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookingsBookingIdRoute = BookingsBookingIdRouteImport.update({
-  id: '/bookings/$bookingId',
-  path: '/bookings/$bookingId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutBookingIdRoute = CheckoutBookingIdRouteImport.update({
-  id: '/checkout/$bookingId',
-  path: '/checkout/$bookingId',
+const AskIndexRoute = AskIndexRouteImport.update({
+  id: '/ask/',
+  path: '/ask/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GamesIndexRoute = GamesIndexRouteImport.update({
@@ -135,22 +120,17 @@ const GamesGameIdRoute = GamesGameIdRouteImport.update({
 const ManagerIndexRoute = ManagerIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => ManagerRoute,
+  getParentRoute: () => ManagerRouteRoute,
 } as any)
 const ManagerSquadsRoute = ManagerSquadsRouteImport.update({
   id: '/squads',
   path: '/squads',
-  getParentRoute: () => ManagerRoute,
+  getParentRoute: () => ManagerRouteRoute,
 } as any)
 const ManagerTournamentsRoute = ManagerTournamentsRouteImport.update({
   id: '/tournaments',
   path: '/tournaments',
-  getParentRoute: () => ManagerRoute,
-} as any)
-const PayPaymentRefRoute = PayPaymentRefRouteImport.update({
-  id: '/pay/$paymentRef',
-  path: '/pay/$paymentRef',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ManagerRouteRoute,
 } as any)
 const SquadsIndexRoute = SquadsIndexRouteImport.update({
   id: '/squads/',
@@ -172,266 +152,281 @@ const TournamentsTournamentIdRoute = TournamentsTournamentIdRouteImport.update({
   path: '/tournaments/$tournamentId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const bookingBookingsIndexRoute = bookingBookingsIndexRouteImport.update({
+  id: '/(booking)/bookings/',
+  path: '/bookings/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const bookingBookingsBookingIdRoute =
+  bookingBookingsBookingIdRouteImport.update({
+    id: '/(booking)/bookings/$bookingId',
+    path: '/bookings/$bookingId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const bookingCheckoutBookingIdRoute =
+  bookingCheckoutBookingIdRouteImport.update({
+    id: '/(booking)/checkout/$bookingId',
+    path: '/checkout/$bookingId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const bookingPayPaymentRefRoute = bookingPayPaymentRefRouteImport.update({
+  id: '/(booking)/pay/$paymentRef',
+  path: '/pay/$paymentRef',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/account': typeof AccountRoute
-  '/admin': typeof AdminRouteWithChildren
-  '/ask': typeof AskRoute
-  '/book': typeof BookRoute
-  '/login': typeof LoginRoute
-  '/manager': typeof ManagerRouteWithChildren
-  '/register': typeof RegisterRoute
-  '/wishlist': typeof WishlistRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/manager': typeof ManagerRouteRouteWithChildren
+  '/account': typeof accountAccountRoute
+  '/login': typeof accountLoginRoute
+  '/register': typeof accountRegisterRoute
+  '/wishlist': typeof accountWishlistRoute
+  '/book': typeof bookingBookRoute
   '/admin/coupons': typeof AdminCouponsRoute
   '/admin/games': typeof AdminGamesRoute
   '/admin/prices': typeof AdminPricesRoute
   '/admin/users': typeof AdminUsersRoute
-  '/bookings/$bookingId': typeof BookingsBookingIdRoute
-  '/checkout/$bookingId': typeof CheckoutBookingIdRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/manager/squads': typeof ManagerSquadsRoute
   '/manager/tournaments': typeof ManagerTournamentsRoute
-  '/pay/$paymentRef': typeof PayPaymentRefRoute
   '/squads/$squadId': typeof SquadsSquadIdRoute
   '/tournaments/$tournamentId': typeof TournamentsTournamentIdRoute
+  '/': typeof homeIndexRoute
   '/admin/': typeof AdminIndexRoute
-  '/bookings/': typeof BookingsIndexRoute
+  '/ask/': typeof AskIndexRoute
   '/games/': typeof GamesIndexRoute
   '/manager/': typeof ManagerIndexRoute
   '/squads/': typeof SquadsIndexRoute
   '/tournaments/': typeof TournamentsIndexRoute
+  '/bookings/$bookingId': typeof bookingBookingsBookingIdRoute
+  '/checkout/$bookingId': typeof bookingCheckoutBookingIdRoute
+  '/pay/$paymentRef': typeof bookingPayPaymentRefRoute
+  '/bookings/': typeof bookingBookingsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/account': typeof AccountRoute
-  '/ask': typeof AskRoute
-  '/book': typeof BookRoute
-  '/login': typeof LoginRoute
-  '/register': typeof RegisterRoute
-  '/wishlist': typeof WishlistRoute
+  '/account': typeof accountAccountRoute
+  '/login': typeof accountLoginRoute
+  '/register': typeof accountRegisterRoute
+  '/wishlist': typeof accountWishlistRoute
+  '/book': typeof bookingBookRoute
   '/admin/coupons': typeof AdminCouponsRoute
   '/admin/games': typeof AdminGamesRoute
   '/admin/prices': typeof AdminPricesRoute
   '/admin/users': typeof AdminUsersRoute
-  '/bookings/$bookingId': typeof BookingsBookingIdRoute
-  '/checkout/$bookingId': typeof CheckoutBookingIdRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/manager/squads': typeof ManagerSquadsRoute
   '/manager/tournaments': typeof ManagerTournamentsRoute
-  '/pay/$paymentRef': typeof PayPaymentRefRoute
   '/squads/$squadId': typeof SquadsSquadIdRoute
   '/tournaments/$tournamentId': typeof TournamentsTournamentIdRoute
+  '/': typeof homeIndexRoute
   '/admin': typeof AdminIndexRoute
-  '/bookings': typeof BookingsIndexRoute
+  '/ask': typeof AskIndexRoute
   '/games': typeof GamesIndexRoute
   '/manager': typeof ManagerIndexRoute
   '/squads': typeof SquadsIndexRoute
   '/tournaments': typeof TournamentsIndexRoute
+  '/bookings/$bookingId': typeof bookingBookingsBookingIdRoute
+  '/checkout/$bookingId': typeof bookingCheckoutBookingIdRoute
+  '/pay/$paymentRef': typeof bookingPayPaymentRefRoute
+  '/bookings': typeof bookingBookingsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/account': typeof AccountRoute
-  '/admin': typeof AdminRouteWithChildren
-  '/ask': typeof AskRoute
-  '/book': typeof BookRoute
-  '/login': typeof LoginRoute
-  '/manager': typeof ManagerRouteWithChildren
-  '/register': typeof RegisterRoute
-  '/wishlist': typeof WishlistRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/manager': typeof ManagerRouteRouteWithChildren
+  '/(account)/account': typeof accountAccountRoute
+  '/(account)/login': typeof accountLoginRoute
+  '/(account)/register': typeof accountRegisterRoute
+  '/(account)/wishlist': typeof accountWishlistRoute
+  '/(booking)/book': typeof bookingBookRoute
   '/admin/coupons': typeof AdminCouponsRoute
   '/admin/games': typeof AdminGamesRoute
   '/admin/prices': typeof AdminPricesRoute
   '/admin/users': typeof AdminUsersRoute
-  '/bookings/$bookingId': typeof BookingsBookingIdRoute
-  '/checkout/$bookingId': typeof CheckoutBookingIdRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/manager/squads': typeof ManagerSquadsRoute
   '/manager/tournaments': typeof ManagerTournamentsRoute
-  '/pay/$paymentRef': typeof PayPaymentRefRoute
   '/squads/$squadId': typeof SquadsSquadIdRoute
   '/tournaments/$tournamentId': typeof TournamentsTournamentIdRoute
+  '/(home)/': typeof homeIndexRoute
   '/admin/': typeof AdminIndexRoute
-  '/bookings/': typeof BookingsIndexRoute
+  '/ask/': typeof AskIndexRoute
   '/games/': typeof GamesIndexRoute
   '/manager/': typeof ManagerIndexRoute
   '/squads/': typeof SquadsIndexRoute
   '/tournaments/': typeof TournamentsIndexRoute
+  '/(booking)/bookings/$bookingId': typeof bookingBookingsBookingIdRoute
+  '/(booking)/checkout/$bookingId': typeof bookingCheckoutBookingIdRoute
+  '/(booking)/pay/$paymentRef': typeof bookingPayPaymentRefRoute
+  '/(booking)/bookings/': typeof bookingBookingsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/account'
     | '/admin'
-    | '/ask'
-    | '/book'
-    | '/login'
     | '/manager'
+    | '/account'
+    | '/login'
     | '/register'
     | '/wishlist'
+    | '/book'
     | '/admin/coupons'
     | '/admin/games'
     | '/admin/prices'
     | '/admin/users'
-    | '/bookings/$bookingId'
-    | '/checkout/$bookingId'
     | '/games/$gameId'
     | '/manager/squads'
     | '/manager/tournaments'
-    | '/pay/$paymentRef'
     | '/squads/$squadId'
     | '/tournaments/$tournamentId'
+    | '/'
     | '/admin/'
-    | '/bookings/'
+    | '/ask/'
     | '/games/'
     | '/manager/'
     | '/squads/'
     | '/tournaments/'
+    | '/bookings/$bookingId'
+    | '/checkout/$bookingId'
+    | '/pay/$paymentRef'
+    | '/bookings/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/account'
-    | '/ask'
-    | '/book'
     | '/login'
     | '/register'
     | '/wishlist'
+    | '/book'
     | '/admin/coupons'
     | '/admin/games'
     | '/admin/prices'
     | '/admin/users'
-    | '/bookings/$bookingId'
-    | '/checkout/$bookingId'
     | '/games/$gameId'
     | '/manager/squads'
     | '/manager/tournaments'
-    | '/pay/$paymentRef'
     | '/squads/$squadId'
     | '/tournaments/$tournamentId'
+    | '/'
     | '/admin'
-    | '/bookings'
+    | '/ask'
     | '/games'
     | '/manager'
     | '/squads'
     | '/tournaments'
+    | '/bookings/$bookingId'
+    | '/checkout/$bookingId'
+    | '/pay/$paymentRef'
+    | '/bookings'
   id:
     | '__root__'
-    | '/'
-    | '/account'
     | '/admin'
-    | '/ask'
-    | '/book'
-    | '/login'
     | '/manager'
-    | '/register'
-    | '/wishlist'
+    | '/(account)/account'
+    | '/(account)/login'
+    | '/(account)/register'
+    | '/(account)/wishlist'
+    | '/(booking)/book'
     | '/admin/coupons'
     | '/admin/games'
     | '/admin/prices'
     | '/admin/users'
-    | '/bookings/$bookingId'
-    | '/checkout/$bookingId'
     | '/games/$gameId'
     | '/manager/squads'
     | '/manager/tournaments'
-    | '/pay/$paymentRef'
     | '/squads/$squadId'
     | '/tournaments/$tournamentId'
+    | '/(home)/'
     | '/admin/'
-    | '/bookings/'
+    | '/ask/'
     | '/games/'
     | '/manager/'
     | '/squads/'
     | '/tournaments/'
+    | '/(booking)/bookings/$bookingId'
+    | '/(booking)/checkout/$bookingId'
+    | '/(booking)/pay/$paymentRef'
+    | '/(booking)/bookings/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AccountRoute: typeof AccountRoute
-  AdminRoute: typeof AdminRouteWithChildren
-  AskRoute: typeof AskRoute
-  BookRoute: typeof BookRoute
-  LoginRoute: typeof LoginRoute
-  ManagerRoute: typeof ManagerRouteWithChildren
-  RegisterRoute: typeof RegisterRoute
-  WishlistRoute: typeof WishlistRoute
-  BookingsBookingIdRoute: typeof BookingsBookingIdRoute
-  CheckoutBookingIdRoute: typeof CheckoutBookingIdRoute
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  ManagerRouteRoute: typeof ManagerRouteRouteWithChildren
+  accountAccountRoute: typeof accountAccountRoute
+  accountLoginRoute: typeof accountLoginRoute
+  accountRegisterRoute: typeof accountRegisterRoute
+  accountWishlistRoute: typeof accountWishlistRoute
+  bookingBookRoute: typeof bookingBookRoute
   GamesGameIdRoute: typeof GamesGameIdRoute
-  PayPaymentRefRoute: typeof PayPaymentRefRoute
   SquadsSquadIdRoute: typeof SquadsSquadIdRoute
   TournamentsTournamentIdRoute: typeof TournamentsTournamentIdRoute
-  BookingsIndexRoute: typeof BookingsIndexRoute
+  homeIndexRoute: typeof homeIndexRoute
+  AskIndexRoute: typeof AskIndexRoute
   GamesIndexRoute: typeof GamesIndexRoute
   SquadsIndexRoute: typeof SquadsIndexRoute
   TournamentsIndexRoute: typeof TournamentsIndexRoute
+  bookingBookingsBookingIdRoute: typeof bookingBookingsBookingIdRoute
+  bookingCheckoutBookingIdRoute: typeof bookingCheckoutBookingIdRoute
+  bookingPayPaymentRefRoute: typeof bookingPayPaymentRefRoute
+  bookingBookingsIndexRoute: typeof bookingBookingsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin': {
       id: '/admin'
       path: '/admin'
       fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ask': {
-      id: '/ask'
-      path: '/ask'
-      fullPath: '/ask'
-      preLoaderRoute: typeof AskRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/book': {
-      id: '/book'
-      path: '/book'
-      fullPath: '/book'
-      preLoaderRoute: typeof BookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+      preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/manager': {
       id: '/manager'
       path: '/manager'
       fullPath: '/manager'
-      preLoaderRoute: typeof ManagerRouteImport
+      preLoaderRoute: typeof ManagerRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/register': {
-      id: '/register'
+    '/(account)/account': {
+      id: '/(account)/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof accountAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(account)/login': {
+      id: '/(account)/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof accountLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(account)/register': {
+      id: '/(account)/register'
       path: '/register'
       fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
+      preLoaderRoute: typeof accountRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wishlist': {
-      id: '/wishlist'
+    '/(account)/wishlist': {
+      id: '/(account)/wishlist'
       path: '/wishlist'
       fullPath: '/wishlist'
-      preLoaderRoute: typeof WishlistRouteImport
+      preLoaderRoute: typeof accountWishlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(booking)/book': {
+      id: '/(booking)/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof bookingBookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(home)/': {
+      id: '/(home)/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof homeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -439,55 +434,41 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/coupons': {
       id: '/admin/coupons'
       path: '/coupons'
       fullPath: '/admin/coupons'
       preLoaderRoute: typeof AdminCouponsRouteImport
-      parentRoute: typeof AdminRoute
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/games': {
       id: '/admin/games'
       path: '/games'
       fullPath: '/admin/games'
       preLoaderRoute: typeof AdminGamesRouteImport
-      parentRoute: typeof AdminRoute
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/prices': {
       id: '/admin/prices'
       path: '/prices'
       fullPath: '/admin/prices'
       preLoaderRoute: typeof AdminPricesRouteImport
-      parentRoute: typeof AdminRoute
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/users': {
       id: '/admin/users'
       path: '/users'
       fullPath: '/admin/users'
       preLoaderRoute: typeof AdminUsersRouteImport
-      parentRoute: typeof AdminRoute
+      parentRoute: typeof AdminRouteRoute
     }
-    '/bookings/': {
-      id: '/bookings/'
-      path: '/bookings'
-      fullPath: '/bookings/'
-      preLoaderRoute: typeof BookingsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bookings/$bookingId': {
-      id: '/bookings/$bookingId'
-      path: '/bookings/$bookingId'
-      fullPath: '/bookings/$bookingId'
-      preLoaderRoute: typeof BookingsBookingIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout/$bookingId': {
-      id: '/checkout/$bookingId'
-      path: '/checkout/$bookingId'
-      fullPath: '/checkout/$bookingId'
-      preLoaderRoute: typeof CheckoutBookingIdRouteImport
+    '/ask/': {
+      id: '/ask/'
+      path: '/ask'
+      fullPath: '/ask/'
+      preLoaderRoute: typeof AskIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/games/': {
@@ -509,28 +490,21 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/manager/'
       preLoaderRoute: typeof ManagerIndexRouteImport
-      parentRoute: typeof ManagerRoute
+      parentRoute: typeof ManagerRouteRoute
     }
     '/manager/squads': {
       id: '/manager/squads'
       path: '/squads'
       fullPath: '/manager/squads'
       preLoaderRoute: typeof ManagerSquadsRouteImport
-      parentRoute: typeof ManagerRoute
+      parentRoute: typeof ManagerRouteRoute
     }
     '/manager/tournaments': {
       id: '/manager/tournaments'
       path: '/tournaments'
       fullPath: '/manager/tournaments'
       preLoaderRoute: typeof ManagerTournamentsRouteImport
-      parentRoute: typeof ManagerRoute
-    }
-    '/pay/$paymentRef': {
-      id: '/pay/$paymentRef'
-      path: '/pay/$paymentRef'
-      fullPath: '/pay/$paymentRef'
-      preLoaderRoute: typeof PayPaymentRefRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ManagerRouteRoute
     }
     '/squads/': {
       id: '/squads/'
@@ -560,10 +534,38 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TournamentsTournamentIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(booking)/bookings/': {
+      id: '/(booking)/bookings/'
+      path: '/bookings'
+      fullPath: '/bookings/'
+      preLoaderRoute: typeof bookingBookingsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(booking)/bookings/$bookingId': {
+      id: '/(booking)/bookings/$bookingId'
+      path: '/bookings/$bookingId'
+      fullPath: '/bookings/$bookingId'
+      preLoaderRoute: typeof bookingBookingsBookingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(booking)/checkout/$bookingId': {
+      id: '/(booking)/checkout/$bookingId'
+      path: '/checkout/$bookingId'
+      fullPath: '/checkout/$bookingId'
+      preLoaderRoute: typeof bookingCheckoutBookingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(booking)/pay/$paymentRef': {
+      id: '/(booking)/pay/$paymentRef'
+      path: '/pay/$paymentRef'
+      fullPath: '/pay/$paymentRef'
+      preLoaderRoute: typeof bookingPayPaymentRefRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
-interface AdminRouteChildren {
+interface AdminRouteRouteChildren {
   AdminCouponsRoute: typeof AdminCouponsRoute
   AdminGamesRoute: typeof AdminGamesRoute
   AdminPricesRoute: typeof AdminPricesRoute
@@ -571,7 +573,7 @@ interface AdminRouteChildren {
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
-const AdminRouteChildren: AdminRouteChildren = {
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminCouponsRoute: AdminCouponsRoute,
   AdminGamesRoute: AdminGamesRoute,
   AdminPricesRoute: AdminPricesRoute,
@@ -579,43 +581,46 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminIndexRoute: AdminIndexRoute,
 }
 
-const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
 
-interface ManagerRouteChildren {
+interface ManagerRouteRouteChildren {
   ManagerSquadsRoute: typeof ManagerSquadsRoute
   ManagerTournamentsRoute: typeof ManagerTournamentsRoute
   ManagerIndexRoute: typeof ManagerIndexRoute
 }
 
-const ManagerRouteChildren: ManagerRouteChildren = {
+const ManagerRouteRouteChildren: ManagerRouteRouteChildren = {
   ManagerSquadsRoute: ManagerSquadsRoute,
   ManagerTournamentsRoute: ManagerTournamentsRoute,
   ManagerIndexRoute: ManagerIndexRoute,
 }
 
-const ManagerRouteWithChildren =
-  ManagerRoute._addFileChildren(ManagerRouteChildren)
+const ManagerRouteRouteWithChildren = ManagerRouteRoute._addFileChildren(
+  ManagerRouteRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AccountRoute: AccountRoute,
-  AdminRoute: AdminRouteWithChildren,
-  AskRoute: AskRoute,
-  BookRoute: BookRoute,
-  LoginRoute: LoginRoute,
-  ManagerRoute: ManagerRouteWithChildren,
-  RegisterRoute: RegisterRoute,
-  WishlistRoute: WishlistRoute,
-  BookingsBookingIdRoute: BookingsBookingIdRoute,
-  CheckoutBookingIdRoute: CheckoutBookingIdRoute,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
+  ManagerRouteRoute: ManagerRouteRouteWithChildren,
+  accountAccountRoute: accountAccountRoute,
+  accountLoginRoute: accountLoginRoute,
+  accountRegisterRoute: accountRegisterRoute,
+  accountWishlistRoute: accountWishlistRoute,
+  bookingBookRoute: bookingBookRoute,
   GamesGameIdRoute: GamesGameIdRoute,
-  PayPaymentRefRoute: PayPaymentRefRoute,
   SquadsSquadIdRoute: SquadsSquadIdRoute,
   TournamentsTournamentIdRoute: TournamentsTournamentIdRoute,
-  BookingsIndexRoute: BookingsIndexRoute,
+  homeIndexRoute: homeIndexRoute,
+  AskIndexRoute: AskIndexRoute,
   GamesIndexRoute: GamesIndexRoute,
   SquadsIndexRoute: SquadsIndexRoute,
   TournamentsIndexRoute: TournamentsIndexRoute,
+  bookingBookingsBookingIdRoute: bookingBookingsBookingIdRoute,
+  bookingCheckoutBookingIdRoute: bookingCheckoutBookingIdRoute,
+  bookingPayPaymentRefRoute: bookingPayPaymentRefRoute,
+  bookingBookingsIndexRoute: bookingBookingsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

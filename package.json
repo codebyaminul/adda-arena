@@ -6,6 +6,7 @@
     "setup": "npm --prefix backend install && npm --prefix frontend install && node backend/scripts/make-env.js",
     "db": "node --env-file=backend/.env backend/scripts/start-db.js",
     "seed": "node --env-file=backend/.env backend/scripts/seed.js",
+    "prepare-data": "node --env-file=backend/.env backend/scripts/prepare-data.js",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",

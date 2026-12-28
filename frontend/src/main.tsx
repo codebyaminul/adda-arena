@@ -2,7 +2,7 @@
 import { createRouter, RouterProvider } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ToastProvider } from './components/Toast'
+import { ToastProvider } from './components/shared/Toast'
 import { routeTree } from './routeTree.gen' // made by the router plugin, never edit it
 import { UserProvider } from './services/user'
 import './styles.css'

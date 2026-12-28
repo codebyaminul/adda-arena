@@ -1,8 +1,8 @@
 # 1. Requirements
 
-Every feature has a number (FR-01, FR-02...). We will write the same number in the code comments, so you can point from a requirement to the exact file.
+Every feature has a number (FR-01, FR-02...). We will write the same number in the code comments, so it is easy to find the file for each requirement.
 
-**Where it came from:** S = supervisor, M = my requirement, T = idea reused from the turf project.
+**Where it came from:** S = supervisor, M = my requirement, T = idea taken from another booking project.
 
 ## Who uses the system
 
@@ -122,4 +122,4 @@ Every feature has a number (FR-01, FR-02...). We will write the same number in t
 - Online payment of tournament entry fees. The team pays at the café desk.
 - SMS and email. The reminder shows on the website.
 - More than one café branch.
-- Matching by skill level. Matching is random, as you asked.
+- Matching by skill level. Matching is random.

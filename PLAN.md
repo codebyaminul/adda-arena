@@ -104,16 +104,14 @@ Points used on a cancelled booking are returned.
 
 **Tournaments:** manager creates, player registers a team, manager approves. Registration stops at the team limit.
 
-## 5. What we took from the turf project, and what changed
+## 5. Choices we made, and why
 
-| Turf rule | Here | Why |
-|---|---|---|
-| Manager confirms each online booking | **Payment confirms it** | The player already paid in full and the seat is already held. Nobody has to wait |
-| Pay an advance, rest at the turf | **Pay in full** | Your refund rule is 60% of the payment. One payment is simpler to explain |
-| Host creates a tournament, manager approves | **Manager creates it** | It is one café and it runs its own events |
-| One slot = one turf | **One slot = many seats** | So the double-booking rule works per seat |
-| 10-minute hold, walk-ins, blocked slots, cancel any time, review after completed | Same | |
-| Offline dashboard, stay-or-leave deadlines | Not used | Too complex for this project |
+| Choice | Why |
+|---|---|
+| Payment confirms a booking, not the manager | The player already paid in full and the seat is held. Nobody has to wait |
+| The player pays in full, not an advance | The refund rule is 60% of the payment. One payment is easier to explain |
+| The manager creates tournaments | It is one café and it runs its own events |
+| One time slot has many seats | So the double-booking rule works for each seat |
 
 ## 6. Similar sites
 

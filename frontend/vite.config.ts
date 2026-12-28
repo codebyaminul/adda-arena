@@ -8,8 +8,8 @@ const backend = process.env.BACKEND_URL ?? 'http://127.0.0.1:5000'
 
 export default defineConfig({
   plugins: [
-    // Turns every file in src/routes into a page. This plugin must come first.
-    tanstackRouter({ target: 'react', autoCodeSplitting: true, quoteStyle: 'single', semicolons: false }),
+    // Turns every file in src/pages into a page. This plugin must come first.
+    tanstackRouter({ target: 'react', routesDirectory: './src/pages', autoCodeSplitting: true, quoteStyle: 'single', semicolons: false }),
     react(),
     tailwindcss(),
   ],
