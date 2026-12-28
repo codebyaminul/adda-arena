@@ -20,7 +20,7 @@ You need Node.js 22 or newer on Windows. MySQL is not installed separately: the 
 |---|---|---|
 | 1 | `npm run db` | MySQL, on port 3307 |
 | 2 | `npm run dev:backend` | the server, on port 5000 |
-| 3 | `npm run dev:frontend` | the website: open http://localhost:5173 |
+| 3 | `npm run dev:frontend` | the website: open http://localhost:5174 |
 
 If PowerShell blocks npm, write `cmd /c "npm run db"` and the same for the others.
 

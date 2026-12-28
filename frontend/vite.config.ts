@@ -14,7 +14,7 @@ export default defineConfig({
     tailwindcss(),
   ],
   server: {
-    port: Number(process.env.PORT ?? 5173),
+    port: Number(process.env.PORT ?? 5174),
     strictPort: true,
     proxy: { '/api': backend },
   },
