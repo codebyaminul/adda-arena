@@ -42,7 +42,7 @@ export function SlotBoard() {
   return (
     <section aria-label="Free seats">
       {/* 8 days in one row on a computer, two rows of 4 on a phone */}
-      <div role="group" aria-label="Day" className="mb-3 grid grid-cols-4 gap-1 sm:grid-cols-8">
+      <div role="group" aria-label="Day" className="mb-3 grid grid-cols-4 gap-1 sm:grid-cols-[repeat(8,auto)]">
         {DAYS.map((number) => {
           const day = addDays(today(), number)
           return (
