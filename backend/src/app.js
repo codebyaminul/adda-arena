@@ -43,11 +43,12 @@ app.use('/api', (req, res) => res.status(404).json({ message: 'This address does
 const website = path.resolve(import.meta.dirname, '../../frontend/dist')
 if (existsSync(website)) {
   app.use(express.static(website))
-  app.use((req, res) => res.sendFile(path.join(website, 'index.html')))
+  app.use((req, res) => res.sendFile('index.html', { root: website }))
 }
 
 // Every error ends here. Expected errors show their message, others stay private.
 app.use((error, req, res, next) => {
+  if (error.type === 'entity.parse.failed') return res.status(400).json({ message: 'The server could not read this request.' })
   if (error.status && error.status < 500) return res.status(error.status).json({ message: error.message })
   console.error(error)
   res.status(500).json({ message: 'Something went wrong on our side. Try again.' })

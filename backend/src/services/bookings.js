@@ -169,7 +169,7 @@ export async function cancelBooking(bookingId, percent) {
   if (booking.has_started) throw new AppError(400, 'This slot has already started, so it cannot be cancelled.')
 
   // Whole taka only: 60% of ৳95 is ৳57
-  const refund = Math.floor((booking.paid * percent) / 100)
+  const refund = Math.floor(((booking.paid - booking.refunded) * percent) / 100)
 
   await transaction(async (run) => {
     const released = await releaseBooking(run, bookingId, booking.status)

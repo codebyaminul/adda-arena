@@ -15,7 +15,7 @@ export function CancelDialog({ booking, onClose, onCancelled }: Props) {
   const [error, setError] = useState('')
 
   // Whole taka only, rounded down, just like the server does it
-  const refund = Math.floor((booking.paid * PLAYER_REFUND) / 100)
+  const refund = Math.floor(((booking.paid - booking.refunded) * PLAYER_REFUND) / 100)
 
   async function cancel() {
     setSending(true)

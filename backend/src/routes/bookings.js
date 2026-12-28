@@ -8,15 +8,11 @@ import { checkBody, dateField, idField, z } from '../middleware/validate.js'
 import {
   PLAYER_REFUND, cancelBooking, createBooking, endOldHolds, findBookings, getBooking, getFreeSlots, getSeats,
 } from '../services/bookings.js'
-import { toDateText } from '../services/dates.js'
 import { getQuote } from '../services/payments.js'
 
 const router = Router()
 
 const MAX_SEATS = 10 // in one booking
-
-// dateField only checks the look of the text. This also refuses a day that does not exist, like 2027-02-31.
-const realDate = dateField.refine((text) => toDateText(new Date(text + 'T00:00:00')) === text, 'Choose a date.')
 
 // Checks the part of the address after the "?". Works like checkBody.
 function checkQuery(shape, values) {
@@ -41,20 +37,20 @@ function mustBeOwner(booking, user) {
 
 // FR-07: free seats of one day
 router.get('/free', async (req, res) => {
-  const { date } = checkQuery(z.object({ date: realDate }), req.query)
+  const { date } = checkQuery(z.object({ date: dateField }), req.query)
   res.json(await getFreeSlots(date))
 })
 
 // FR-07: every seat of one zone, free or taken
 router.get('/seats', async (req, res) => {
-  const { date, slot_id, zone_id } = checkQuery(z.object({ date: realDate, slot_id: idField, zone_id: idField }), req.query)
+  const { date, slot_id, zone_id } = checkQuery(z.object({ date: dateField, slot_id: idField, zone_id: idField }), req.query)
   res.json(await getSeats(date, slot_id, zone_id))
 })
 
 // ---------- Players ----------
 
 const newBooking = z.object({
-  date: realDate,
+  date: dateField,
   slot_id: idField,
   seat_ids: z.array(idField, 'Pick at least one seat.')
     .min(1, 'Pick at least one seat.')
