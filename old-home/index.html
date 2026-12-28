@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adda Arena: book your gaming café seat</title>
+  <meta name="description" content="Book a PC, PS5 or squad room at Adda Arena, find players and pay online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- TOP: menu, headline and slot board -->
+  <header class="hero">
+    <nav class="menu" aria-label="Main menu">
+      <a class="logo" href="index.html">Adda Arena</a>
+      <ul>
+        <li><a href="#squad">Squad</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#tournaments">Tournaments</a></li>
+        <li><a href="#refund">Refunds</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-text">
+      <h1>Book your seat before you leave home</h1>
+      <p>Pick a time, pay online, and your PC or PS5 is waiting when you walk in.</p>
+    </div>
+
+    <img class="hero-photo"
+         src="https://images.unsplash.com/photo-1548686304-5c3be888a00b?w=1200&q=75&auto=format&fit=crop"
+         alt="Two friends in headsets playing side by side on café PCs">
+
+    <section class="board" aria-label="Book a slot">
+      <div id="day-buttons" class="days" role="group" aria-label="Day"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">PC zone <span>৳200 a seat</span></th>
+            <th scope="col">PS5 zone <span>৳300 a seat</span></th>
+            <th scope="col">Squad room <span>৳700, 4 PCs</span></th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+
+      <div class="board-bottom">
+        <p id="summary" aria-live="polite"></p>
+        <div id="quantity-box" class="quantity" hidden>
+          <button type="button" id="less" aria-label="One less">−</button>
+          <span id="quantity" aria-live="polite">1 seat</span>
+          <button type="button" id="more" aria-label="One more">+</button>
+        </div>
+        <button type="button" id="book-button" class="button">Book a slot</button>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <!-- SQUAD FINDER -->
+    <section id="squad" class="squad">
+      <div class="squad-text">
+        <h2>Coming alone? We'll find your squad</h2>
+        <p>Choose a game. We match you with random players who want the same game, and you can chat before you meet.</p>
+
+        <label for="squad-game">Game</label>
+        <div class="squad-form">
+          <select id="squad-game"></select>
+          <button type="button" id="find-button" class="button">Find 3 players</button>
+        </div>
+      </div>
+
+      <div class="squad-table">
+        <img src="https://images.unsplash.com/photo-1758410473735-c76baff30a79?w=1400&q=75&auto=format&fit=crop"
+             alt="Players sitting in a row at PCs under red neon light" loading="lazy">
+        <ul id="chairs" class="chairs" aria-label="Your squad"></ul>
+        <p id="squad-message" class="squad-message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games" class="games">
+      <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=1200&q=75&auto=format&fit=crop"
+           alt="Two people holding controllers in front of a football game" loading="lazy">
+      <div>
+        <h2>Games ready to play</h2>
+        <ul id="game-list" class="game-list"></ul>
+      </div>
+    </section>
+
+    <!-- TOURNAMENTS -->
+    <section id="tournaments" class="tournaments">
+      <h2>January tournaments</h2>
+      <ul>
+        <li>
+          <time datetime="2027-01-08">Fri 8 Jan</time>
+          <h3>FC 26 one-on-one cup</h3>
+          <p>16 players, knockout. Entry ৳200, winner takes ৳2,000.</p>
+        </li>
+        <li>
+          <time datetime="2027-01-22">Fri 22 Jan</time>
+          <h3>PUBG squad night</h3>
+          <p>5 squads of 4, three matches. Entry ৳600 a squad, winners take ৳2,000.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- REFUND -->
+    <section id="refund" class="refund">
+      <div>
+        <h2>Can't make it? Get 60% back</h2>
+        <p>Cancel any time before your slot starts. Once the slot has started, there is no refund.</p>
+      </div>
+
+      <div class="calculator">
+        <label for="paid">You paid <output id="paid-text" for="paid"></output></label>
+        <input type="range" id="paid" min="200" max="1400" step="100" value="400">
+        <div class="split">
+          <p class="back"><strong id="refund-text"></strong> back to you</p>
+          <p class="kept"><strong id="kept-text"></strong> kept</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <img src="https://images.unsplash.com/photo-1789200510994-0b131b48aa7f?w=1400&q=75&auto=format&fit=crop"
+         alt="Service counter and long wooden table inside a gaming café" loading="lazy">
+    <div>
+      <h2>Come and play</h2>
+      <p>Open every day, 10 AM to 10 PM<br>Dhanmondi, Dhaka</p>
+      <p class="small">University practicum project. Prices, players and tournaments are sample data. Photos from Unsplash.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

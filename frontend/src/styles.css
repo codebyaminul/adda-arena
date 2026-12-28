@@ -1,0 +1,76 @@
+/* Colours, font and corners are set once here.
+   Tailwind turns each one into a class: --color-ink becomes bg-ink, text-ink, border-ink. */
+@import 'tailwindcss';
+@import '@fontsource-variable/anek-bangla/standard.css';
+
+@theme {
+  --font-sans: 'Anek Bangla Variable', 'Nirmala UI', sans-serif;
+
+  --color-brand: #ffc629; /* yellow, the one brand colour */
+  --color-ink: #25103f; /* dark aubergine: text and main buttons */
+  --color-ink-soft: #3d2163; /* main button when the mouse is over it */
+  --color-dusk: #625378; /* small text */
+  --color-haze: #efebf5; /* light background */
+  --color-haze-dark: #dad1e8; /* light button when the mouse is over it */
+  --color-danger: #a3123a; /* errors and cancel */
+  --color-ok: #1c6b41; /* success */
+
+  --radius-control: 6px; /* buttons and inputs */
+  --radius-panel: 10px; /* boxes and photos */
+}
+
+@layer base {
+  body {
+    background: white;
+    color: var(--color-ink);
+    font-size: 18px;
+    line-height: 1.5;
+    word-spacing: 0.08em; /* gives the ৳ sign some room */
+  }
+  h1,
+  h2 {
+    font-stretch: 118%;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(34px, 4vw, 56px);
+  }
+  h2 {
+    font-size: clamp(24px, 2.4vw, 34px);
+  }
+  h3 {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    word-spacing: inherit;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* The space at the left and right of every page */
+@utility page-x {
+  padding-inline: clamp(16px, 5vw, 80px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
