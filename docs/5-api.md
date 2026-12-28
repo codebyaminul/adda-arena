@@ -4,7 +4,7 @@ The pages (front end) and the server (back end) talk through these addresses. Ev
 
 - **Who** says who may use it. The server checks this, not only the page.
 - The shapes in the "Gives back" column are the types in [types.ts](../frontend/src/types.ts).
-- If something is wrong, the server answers `{ "message": "what went wrong" }` with one of these codes: 400 wrong input, 401 not logged in, 403 not allowed, 404 not found, 409 someone was faster.
+- If something is wrong, the server answers `{ "message": "what went wrong" }` with one of these codes: 400 wrong input, 401 not logged in, 403 not allowed, 404 not found, 409 someone was faster, 429 too many questions.
 - A list address gives a plain list. Add and edit give back the saved item. Delete gives `{ "ok": true }`.
 
 ## Account: `routes/auth.js`
