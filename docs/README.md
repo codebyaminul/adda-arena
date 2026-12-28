@@ -10,6 +10,6 @@ The planning documents. Read them in this order:
 
 The images can be pasted straight into your report.
 
-How it connects: the FR numbers appear in the code comments, the use cases become the pages in `frontend/`, and the ERD becomes the tables in `database/`.
+How it connects: the FR numbers appear in the code comments, the use cases become the pages in `frontend/`, and the ERD became the tables in `database/`.
 
 The build order and the business rules are in [PLAN.md](../PLAN.md).

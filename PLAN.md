@@ -5,7 +5,7 @@
 
 **In one line:** Players book a seat at the café online, pay, find random teammates, and get 60% back if they can't come.
 
-**Status:** planning. Waiting for approval. Details are in [docs/](docs/README.md).
+**Status:** built. This file is the plan it was built from. To run the project, read [README.md](README.md).
 
 ---
 
@@ -22,9 +22,9 @@
 | Payment | SSLCommerz sandbox | Test payments, no real money |
 | PDF | jsPDF | Makes PDFs in the browser. Its built-in fonts have no ৳ sign, so PDFs say "Tk" |
 | QR | A small QR library | Makes the check-in code |
-| AI | A chat API, called only by our server | "Ask Adda" helper. We pick the provider in the back-end stage |
+| AI | A chat API, called only by our server | "Ask Adda" helper. We use Claude |
 
-Node.js is already installed. MySQL is needed only when the back end starts.
+MySQL is kept inside the project folder, so it does not have to be installed.
 
 This replaces the first plan, which used plain HTML and PHP.
 
@@ -32,17 +32,17 @@ This replaces the first plan, which used plain HTML and PHP.
 
 ```
 frontend/   pages, buttons, forms
-backend/    rules, login, validation        (later)
-database/   tables, sample data             (later)
+backend/    rules, login, validation
+database/   tables, sample data
 docs/       requirements, diagrams
-README.md   how to run, glossary, reading order   (piece 1)
+README.md   how to run, glossary, reading order
 ```
 
-## 3. Gap list: what exists now, what is missing
+## 3. Gap list: what was missing before we started
 
-What exists is one home page in plain HTML.
+At that time there was only one home page in plain HTML.
 
-| Feature | Now | Missing |
+| Feature | Before | Missing |
 |---|---|---|
 | Free slot board | Works with sample numbers | Seat numbers, Morning/Evening groups, day/night/weekend price |
 | Squad finder | Picks random names | Real players, chat |
@@ -55,7 +55,7 @@ What exists is one home page in plain HTML.
 | Manager and admin pages | Nothing | All |
 | AI helper | Nothing | All |
 
-The home page's colours, font, photos and text will be reused in the React version. The old file is moved to `old-home/` first, not deleted.
+The home page's colours, font, photos and text will be reused in the React version. The old file is kept in `old-home/`.
 
 ## 4. Business rules
 
@@ -128,35 +128,14 @@ A search did not find a Dhaka gaming café with online seat booking. That does n
 
 Same look as the current home page: one brand colour (yellow `#FFC629`) with dark aubergine `#25103F`, one font (Anek Bangla), real photos, rounded corners, prices shown as "from ৳".
 
-## 8. Build order
+## 8. How it was built
 
-One piece at a time. After each piece you read it, ask questions and answer 2 or 3 quiz questions.
+First a shared base: database, booking rules, types, empty pages and the [API list](docs/5-api.md). Then four parts at the same time, each on its own git branch, and all merged into `main`.
 
-**Front end** (data saved in the browser with localStorage)
-
-| Piece | What | FR |
+| Branch | Part | FR |
 |---|---|---|
-| 1 | Setup: folders, colours, types, sample data, header, footer, README | NFR-05 |
-| 2 | Home page with slot board | 07, 08, 09 |
-| 3 | Login, register, roles | 01, 02, 03 |
-| 4 | Games, details, wishlist | 04, 05 |
-| 5 | Book a seat, checkout, coupon, points | 10, 11, 12, 15, 16, 17, 18 |
-| 6 | My bookings: cancel, refund, QR, PDF, reminder, review | 13, 14, 19, 21, 30, 35 |
-| 7 | Squad finder and chat | 24, 25 |
-| 8 | Tournaments | 28, 29 |
-| 9 | Manager pages | 20, 21, 22, 23, 26, 27, 28 |
-| 10 | Admin pages and reports | 06, 31, 32, 33, 34, 35 |
-
-**Back end**
-
-| Piece | What | FR |
-|---|---|---|
-| 11 | Database tables and sample data | 11 |
-| 12 | Login with hashed passwords and role checks | 01, 02, 03 |
-| 13 | Games, coupons, tournaments (CRUD) | 06, 27, 31 |
-| 14 | Bookings, holds, cancel, refund | 07 to 13, 19, 20 |
-| 15 | SSLCommerz test payment | 15, 16 |
-| 16 | Squads, chat, reviews, reports | 24 to 26, 30, 32 |
-| 17 | Ask Adda AI helper | 36 |
-
-**Honest limits of the front-end stage:** data lives in one browser, so two people on two computers cannot see each other's bookings, and payment is a demo form. Both become real in the back-end stage.
+| base | Tables, sample data, booking rules, login check, shared components | 02, 07, 08, 09, 11, 12, 16, 19, 20 |
+| games | Accounts, home page, games, wishlist, reviews | 01 to 06, 30 |
+| booking | Slot board, seats, checkout, payment, my bookings, receipts | 07 to 19, 35 |
+| together | Squads, chat, tournaments, Ask Adda | 24 to 29, 36 |
+| admin | Front desk, coupons, prices, users, income | 20 to 23, 31 to 35 |
