@@ -32,7 +32,7 @@ const priceForm = z.object({
 // FR-33: change the prices of one zone.
 // Old bookings keep their price, because booking_seats saves the price of the day it was booked.
 router.put('/zones/:id', requireLogin, requireRole('admin'), checkBody(priceForm), async (req, res) => {
-  const id = readId(req, 'This zone was not found.')
+  const id = readId(req.params.id, 'This zone was not found.')
   const { price_day, price_night, weekend_extra } = req.body
   await query('UPDATE zones SET price_day = ?, price_night = ?, weekend_extra = ? WHERE id = ?',
     [price_day, price_night, weekend_extra, id])

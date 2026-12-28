@@ -55,7 +55,7 @@ async function addBooking(dayOffset, slot, seat, userId) {
     `INSERT INTO transactions (booking_id, type, amount, method, gateway_ref, status, created_at)
      VALUES (?, 'payment', ?, ?, ?, 'success', ?)`,
     [booking.insertId, price, walkIn ? 'cash' : 'online', walkIn ? null : 'SAMPLE-' + made,
-      finished ? `${date} 09:30:00` : `${addDays(today(), -1)} 20:30:00`])
+      finished ? `${date} 09:30:00` : `${addDays(today(), -1 - (made % 7))} 20:30:00`])
   return booking.insertId
 }
 

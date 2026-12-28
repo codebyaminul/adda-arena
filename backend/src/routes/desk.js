@@ -4,8 +4,8 @@ import { Router } from 'express'
 import { transaction } from '../db.js'
 import { AppError } from '../errors.js'
 import { requireLogin, requireRole } from '../middleware/auth.js'
-import { readId, readQuery, realDate } from '../middleware/query.js'
-import { checkBody, idField, z } from '../middleware/validate.js'
+import { readId, readQuery } from '../middleware/query.js'
+import { checkBody, dateField, idField, z } from '../middleware/validate.js'
 import { cancelBooking, CAFE_REFUND, createBooking, endOldHolds, findBookings, getBooking } from '../services/bookings.js'
 import { today } from '../services/dates.js'
 
@@ -23,7 +23,7 @@ const codeField = z.string('Type the booking code.').trim().toUpperCase()
 
 // All bookings of one day, earliest time first
 router.get('/bookings', async (req, res) => {
-  const { date } = readQuery(z.object({ date: realDate }), req)
+  const { date } = readQuery(z.object({ date: dateField }), req)
   await endOldHolds() // so an unpaid booking that ran out shows as cancelled
   res.json(await findBookings('b.play_date = ?', [date], 'sl.start_time, b.id'))
 })
@@ -83,7 +83,7 @@ router.post('/check-in', checkBody(z.object({ code: codeField })), async (req, r
 
 // Both forms send the same time and seats
 const place = {
-  date: realDate,
+  date: dateField,
   slot_id: idField,
   seat_ids: z.array(idField, 'Pick at least one seat.').min(1, 'Pick at least one seat.').max(30, 'Pick 30 seats or fewer.'),
 }
@@ -120,7 +120,7 @@ router.post('/block', checkBody(blockForm), async (req, res) => {
 
 // The café cancels, so the customer gets 100% back. This also unblocks a blocked seat.
 router.post('/bookings/:id/cancel', async (req, res) => {
-  const id = readId(req, 'This booking was not found.')
+  const id = readId(req.params.id, 'This booking was not found.')
   res.json(await cancelBooking(id, CAFE_REFUND))
 })
 

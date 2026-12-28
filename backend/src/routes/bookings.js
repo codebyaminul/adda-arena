@@ -4,6 +4,7 @@ import { Router } from 'express'
 import { query } from '../db.js'
 import { AppError } from '../errors.js'
 import { requireLogin, requireRole } from '../middleware/auth.js'
+import { readId, readQuery } from '../middleware/query.js'
 import { checkBody, dateField, idField, z } from '../middleware/validate.js'
 import {
   PLAYER_REFUND, cancelBooking, createBooking, endOldHolds, findBookings, getBooking, getFreeSlots, getSeats,
@@ -14,17 +15,9 @@ const router = Router()
 
 const MAX_SEATS = 10 // in one booking
 
-// Checks the part of the address after the "?". Works like checkBody.
-function checkQuery(shape, values) {
-  const result = shape.safeParse(values)
-  if (!result.success) throw new AppError(400, result.error.issues[0].message)
-  return result.data
-}
-
 // Finds the booking from the address, for example /bookings/12
 async function bookingFromAddress(req) {
-  const id = Number(req.params.id)
-  if (!Number.isInteger(id) || id < 1) throw new AppError(404, 'This booking was not found.')
+  const id = readId(req.params.id, 'This booking was not found.')
   await endOldHolds() // FR-12: so an unpaid booking that ran out is shown as cancelled
   return getBooking(id)
 }
@@ -37,13 +30,13 @@ function mustBeOwner(booking, user) {
 
 // FR-07: free seats of one day
 router.get('/free', async (req, res) => {
-  const { date } = checkQuery(z.object({ date: dateField }), req.query)
+  const { date } = readQuery(z.object({ date: dateField }), req)
   res.json(await getFreeSlots(date))
 })
 
 // FR-07: every seat of one zone, free or taken
 router.get('/seats', async (req, res) => {
-  const { date, slot_id, zone_id } = checkQuery(z.object({ date: dateField, slot_id: idField, zone_id: idField }), req.query)
+  const { date, slot_id, zone_id } = readQuery(z.object({ date: dateField, slot_id: idField, zone_id: idField }), req)
   res.json(await getSeats(date, slot_id, zone_id))
 })
 

@@ -4,8 +4,8 @@ import { Router } from 'express'
 import { query } from '../db.js'
 import { AppError } from '../errors.js'
 import { requireLogin, requireRole } from '../middleware/auth.js'
-import { readId, realDate } from '../middleware/query.js'
-import { checkBody, z } from '../middleware/validate.js'
+import { readId } from '../middleware/query.js'
+import { checkBody, dateField, z } from '../middleware/validate.js'
 import { today } from '../services/dates.js'
 
 const NOT_FOUND = 'This coupon was not found.'
@@ -19,7 +19,7 @@ const couponForm = z.object({
   percent_off: z.number('Type a discount from 1 to 90.')
     .int('Use a whole number for the discount.')
     .min(1, 'The discount must be from 1 to 90 percent.').max(90, 'The discount must be from 1 to 90 percent.'),
-  expires_on: realDate,
+  expires_on: dateField,
   is_active: z.boolean('Choose if the coupon is on or off.'),
 })
 
@@ -57,7 +57,7 @@ router.post('/', checkBody(couponForm), async (req, res) => {
 
 // Here an old date is allowed. The admin may want to turn off a coupon that has already ended.
 router.put('/:id', checkBody(couponForm), async (req, res) => {
-  const id = readId(req, NOT_FOUND)
+  const id = readId(req.params.id, NOT_FOUND)
   const { code, percent_off, expires_on, is_active } = req.body
   await getCoupon(id) // gives 404 if it does not exist
   try {
@@ -70,7 +70,7 @@ router.put('/:id', checkBody(couponForm), async (req, res) => {
 })
 
 router.delete('/:id', async (req, res) => {
-  const id = readId(req, NOT_FOUND)
+  const id = readId(req.params.id, NOT_FOUND)
   try {
     const result = await query('DELETE FROM coupons WHERE id = ?', [id])
     if (result.affectedRows === 0) throw new AppError(404, NOT_FOUND)

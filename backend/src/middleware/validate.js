@@ -24,5 +24,5 @@ function isRealDate(text) {
 // Pieces that many routes use
 export const dateField = z.string('Choose a date.').regex(/^\d{4}-\d{2}-\d{2}$/, 'Choose a date.')
   .refine(isRealDate, 'This day does not exist.')
-export const idField = z.coerce.number('Choose one from the list.').int().positive('Choose one from the list.')
+export const idField = z.coerce.number('Choose one from the list.').int('Choose one from the list.').positive('Choose one from the list.')
 export { z }

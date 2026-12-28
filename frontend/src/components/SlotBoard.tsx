@@ -10,6 +10,9 @@ import { ErrorNote, Loading } from './Notice'
 const DAYS = [0, 1, 2, 3, 4, 5, 6, 7] // today and 7 days ahead
 const GROUPS: PartOfDay[] = ['Morning', 'Afternoon', 'Evening', 'Night']
 
+// Eight days must fit next to each other, so the month is left out: "Fri 8 Jan" becomes "Fri 8"
+const shortDay = (day: string) => dayName(day).split(' ').slice(0, 2).join(' ')
+
 export function SlotBoard() {
   const navigate = useNavigate()
   // What is already chosen in the address. On the home page this is empty.
@@ -50,7 +53,7 @@ export function SlotBoard() {
               onClick={() => chooseDay(day)}
               className="min-h-11 border-b-[3px] border-haze text-[15px] leading-tight font-semibold hover:border-dusk aria-pressed:border-ink aria-pressed:font-extrabold"
             >
-              {dayName(day)}
+              {shortDay(day)}
             </button>
           )
         })}

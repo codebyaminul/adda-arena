@@ -27,7 +27,7 @@ router.get('/', async (req, res) => {
 const roleForm = z.object({ role: z.enum(['player', 'manager', 'admin'], 'Choose player, manager or admin.') })
 
 router.put('/:id/role', checkBody(roleForm), async (req, res) => {
-  const id = readId(req, 'This user was not found.')
+  const id = readId(req.params.id, 'This user was not found.')
   const { role } = req.body
   if (id === req.user.id) throw new AppError(400, 'You cannot change your own role. Ask another admin.')
 

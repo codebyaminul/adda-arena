@@ -3,8 +3,8 @@ import { Router } from 'express'
 import { query } from '../db.js'
 import { AppError } from '../errors.js'
 import { requireLogin, requireRole } from '../middleware/auth.js'
-import { readQuery, realDate } from '../middleware/query.js'
-import { z } from '../middleware/validate.js'
+import { readQuery } from '../middleware/query.js'
+import { dateField, z } from '../middleware/validate.js'
 import { addDays } from '../services/dates.js'
 
 const MAX_DAYS = 366
@@ -12,7 +12,7 @@ const MAX_DAYS = 366
 const router = Router()
 router.use(requireLogin, requireRole('admin'))
 
-const rangeShape = z.object({ from: realDate, to: realDate })
+const rangeShape = z.object({ from: dateField, to: dateField })
 const groupShape = z.object({ group: z.enum(['day', 'week', 'month'], 'Group by day, week or month.') })
 
 // Reads ?from= and ?to= and checks that they make sense together

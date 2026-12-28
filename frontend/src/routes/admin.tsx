@@ -9,7 +9,7 @@ function Frame() {
   return (
     <NeedLogin roles={['admin']}>
       <nav aria-label="Admin pages" className="page-x flex flex-wrap gap-x-7 bg-haze">
-        <Link to="/admin" activeOptions={{ exact: true }} className={tabStyle}>Income</Link>
+        <Link to="/admin" activeOptions={{ exact: true, includeSearch: false }} className={tabStyle}>Income</Link>
         <Link to="/admin/games" className={tabStyle}>Games</Link>
         <Link to="/admin/coupons" className={tabStyle}>Coupons</Link>
         <Link to="/admin/prices" className={tabStyle}>Prices</Link>

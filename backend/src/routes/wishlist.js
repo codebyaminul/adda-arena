@@ -6,7 +6,7 @@ import { AppError } from '../errors.js'
 import { requireLogin, requireRole } from '../middleware/auth.js'
 import { checkBody, idField, z } from '../middleware/validate.js'
 import { findGames } from '../services/games.js'
-import { readId } from '../services/readId.js'
+import { readId } from '../middleware/query.js'
 
 const router = Router()
 
